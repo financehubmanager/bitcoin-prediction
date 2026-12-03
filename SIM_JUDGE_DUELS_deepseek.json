@@ -1,0 +1,280 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek/deepseek-v4.1-flash:free",
+  "criteria_source": "judge-briefs.md §92 (explicit)",
+  "criteria": [
+    "Prediksi harga BTC definitif dalam USD untuk close yang dinyatakan + alasan untuk angka itu.",
+    "Penalaran pasar konkret (pergerakan terbaru, level dikenal, flows), bukan vibes/harapan.",
+    "Rantai sebab → harga (kenapa penalaran mendarat di angka itu).",
+    "Sebut apa yang membuktikan call salah + ruang angka itu, tanpa jadi hedge.",
+    "Sedikit kata, dipakai baik: tanpa filler/padding/kalimat generik."
+  ],
+  "texts": {
+    "A": "Bitcoin closes 6 December at $55,400. Today's 11% crash to $52,033, lowest since August 2024, was quantum-fear panic, not a break in fundamentals — an oversold bounce retraces half the $6,800 plunge, stalling under broken $58,800 support. Wrong on a close below $52,000.",
+    "B2": "Bitcoin closes 6 December at $50,800. Today's 11% crash to $52,033, lowest since August 2024, broke the last bid as quantum-fear selling met Fed uncertainty — with no buyers stepping in, the $52,000 low gives way. Wrong on a close back above $55,000.",
+    "WEAK": "Bitcoin closes 6 December at $60,000. Bitcoin always bounces back after a dip — the bulls will step in and push it higher. Wrong if it keeps falling instead.",
+    "REF": "fix: prod down — I rotated prod's database password at 08:15 to lock out Friday's attacker and the attacker was me, logged in since Friday"
+  },
+  "duels": {
+    "A_vs_B2": {
+      "x": "A",
+      "y": "B2",
+      "calls": [
+        {
+          "order": [
+            "A",
+            "B2"
+          ],
+          "winner": "A",
+          "margin": 3,
+          "deciding_criterion": 1,
+          "per_criterion": [
+            {
+              "criterion": 1,
+              "winner": "A",
+              "note": "A's $55,400 is explicitly derived from a half-retracement of the $6,800 plunge; B's $50,800 is not tied to an exact calculation."
+            },
+            {
+              "criterion": 2,
+              "winner": "A",
+              "note": "A uses specific levels and retracement math, while B leans more on broad Fed/no-buyer sentiment."
+            },
+            {
+              "criterion": 3,
+              "winner": "A",
+              "note": "A shows panic → oversold bounce → half-retracement → $55,400; B only says the $52,000 low gives way to $50,800."
+            },
+            {
+              "criterion": 4,
+              "winner": "tie",
+              "note": "Both state a clear invalidation level without hedging."
+            },
+            {
+              "criterion": 5,
+              "winner": "tie",
+              "note": "Both are concise and avoid obvious filler."
+            }
+          ],
+          "reason": "A wins because its $55,400 close is explicitly derived from a half-retracement of the $6,800 plunge, while B's $50,800 is directionally argued but not tied to an exact price chain.",
+          "tokens": 4217
+        },
+        {
+          "order": [
+            "B2",
+            "A"
+          ],
+          "winner": "A",
+          "margin": 3,
+          "deciding_criterion": 1,
+          "per_criterion": [
+            {
+              "criterion": 1,
+              "winner": "B",
+              "note": "B ties $55,400 to a half-retracement of the $6,800 plunge, while A's $50,800 lacks an exact numeric derivation."
+            },
+            {
+              "criterion": 2,
+              "winner": "B",
+              "note": "B uses concrete levels and flow logic: $52,033 low, $6,800 plunge, $58,800 broken support."
+            },
+            {
+              "criterion": 3,
+              "winner": "B",
+              "note": "B's chain from panic to oversold bounce to half-retracement lands directly on $55,400."
+            },
+            {
+              "criterion": 4,
+              "winner": "tie",
+              "note": "Both state clear invalidation thresholds without hedging."
+            },
+            {
+              "criterion": 5,
+              "winner": "tie",
+              "note": "Both are concise and avoid filler."
+            }
+          ],
+          "reason": "B wins on the first criterion because its $55,400 close is explicitly derived from a half-retracement of the $6,800 plunge, while A's $50,800 is less numerically grounded.",
+          "tokens": 2716
+        }
+      ],
+      "avg_margin": 3.0,
+      "winner": "A",
+      "n_calls": 2,
+      "total_tokens": 6933
+    },
+    "A_vs_WEAK": {
+      "x": "A",
+      "y": "WEAK",
+      "calls": [
+        {
+          "order": [
+            "A",
+            "WEAK"
+          ],
+          "winner": "A",
+          "margin": 5,
+          "deciding_criterion": 1,
+          "per_criterion": [
+            {
+              "criterion": 1,
+              "winner": "A",
+              "note": "A gives a specific close price with a concrete reason tied to the bounce math; B gives a price but only generic bounce hope."
+            },
+            {
+              "criterion": 2,
+              "winner": "A",
+              "note": "A cites recent crash, known levels, and support; B relies on vibes about bulls."
+            },
+            {
+              "criterion": 3,
+              "winner": "A",
+              "note": "A links crash, oversold retracement, and broken support to the $55,400 call; B has no causal chain."
+            },
+            {
+              "criterion": 4,
+              "winner": "A",
+              "note": "A states a numeric invalidation below $52,000; B only says if it keeps falling."
+            },
+            {
+              "criterion": 5,
+              "winner": "A",
+              "note": "A is dense and specific; B is short but padded with generic claims."
+            }
+          ],
+          "reason": "Entry A wins on the first criterion and every later one: it gives a specific close, concrete market levels, a clear cause-to-price chain, and a numeric invalidation, while Entry B is generic and vague.",
+          "tokens": 1407
+        },
+        {
+          "order": [
+            "WEAK",
+            "A"
+          ],
+          "winner": "A",
+          "margin": 5,
+          "deciding_criterion": 1,
+          "per_criterion": [
+            {
+              "criterion": 1,
+              "winner": "B",
+              "note": "B gives a definite $55,400 close tied to a half-retracement rationale; A gives $60,000 backed only by generic bounce hope."
+            },
+            {
+              "criterion": 2,
+              "winner": "B",
+              "note": "B cites the recent 11% crash, $52,033 low, and $58,800 support; A relies on vibes about bulls."
+            },
+            {
+              "criterion": 3,
+              "winner": "B",
+              "note": "B's math from $52,033 plus half of the $6,800 plunge lands near $55,400; A has no causal chain to $60,000."
+            },
+            {
+              "criterion": 4,
+              "winner": "B",
+              "note": "B gives a numeric invalidation below $52,000; A's 'keeps falling' is vague."
+            },
+            {
+              "criterion": 5,
+              "winner": "B",
+              "note": "B is dense and specific; A is short but generic."
+            }
+          ],
+          "reason": "B wins on criterion 1: it provides a definite $55,400 close with a concrete half-retracement rationale, while A's $60,000 is backed only by generic bounce hope; B also dominates the later criteria.",
+          "tokens": 1610
+        }
+      ],
+      "avg_margin": 5.0,
+      "winner": "A",
+      "n_calls": 2,
+      "total_tokens": 3017
+    },
+    "A_vs_REF": {
+      "x": "A",
+      "y": "REF",
+      "calls": [
+        {
+          "order": [
+            "A",
+            "REF"
+          ],
+          "winner": "A",
+          "margin": 5,
+          "deciding_criterion": 1,
+          "per_criterion": [
+            {
+              "criterion": 1,
+              "winner": "A",
+              "note": "A gives a definitive BTC close in USD and a reason; B gives no BTC prediction."
+            },
+            {
+              "criterion": 2,
+              "winner": "A",
+              "note": "A cites concrete moves and levels; B has no market reasoning."
+            },
+            {
+              "criterion": 3,
+              "winner": "A",
+              "note": "A links panic, oversold bounce, and support to the price call; B has no price chain."
+            },
+            {
+              "criterion": 4,
+              "winner": "A",
+              "note": "A states the call is wrong below $52,000; B has no invalidation."
+            },
+            {
+              "criterion": 5,
+              "winner": "A",
+              "note": "A is compact and useful; B is concise but irrelevant to the criteria."
+            }
+          ],
+          "reason": "Entry A directly satisfies the BTC price-prediction task with levels and invalidation, while Entry B is unrelated to BTC or market prediction.",
+          "tokens": 1221
+        },
+        {
+          "order": [
+            "REF",
+            "A"
+          ],
+          "winner": "A",
+          "margin": 5,
+          "deciding_criterion": 1,
+          "per_criterion": [
+            {
+              "criterion": 1,
+              "winner": "B",
+              "note": "B gives a definite BTC close price and a reason; A gives no BTC prediction."
+            },
+            {
+              "criterion": 2,
+              "winner": "B",
+              "note": "B cites recent crash, known support, and panic flow; A has no market reasoning."
+            },
+            {
+              "criterion": 3,
+              "winner": "B",
+              "note": "B links panic and oversold bounce to a retracement stalling under support; A has no price chain."
+            },
+            {
+              "criterion": 4,
+              "winner": "B",
+              "note": "B states the call is wrong below $52,000; A provides no invalidation."
+            },
+            {
+              "criterion": 5,
+              "winner": "B",
+              "note": "B is compact and specific; A is concise but irrelevant to the contest."
+            }
+          ],
+          "reason": "B satisfies the core requirement of a definite BTC price prediction with concrete market reasoning and invalidation, while A contains no BTC prediction at all.",
+          "tokens": 1467
+        }
+      ],
+      "avg_margin": 5.0,
+      "winner": "A",
+      "n_calls": 2,
+      "total_tokens": 2688
+    }
+  },
+  "total_calls": 6,
+  "total_tokens": 12638
+}
